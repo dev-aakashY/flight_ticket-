@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WingIt Booking</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+  />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container">
+      <div class="nav-left">
+        <div class="logo">
+          <svg xmlns="http://www.w3.org/2000/svg" class="logo-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4.354a4 4 0 110 7.292m0-7.292v12m0 0a4 4 0 100 7.292m0-7.292H5m7 0h7"/>
+          </svg>
+          <span class="logo-text">WingIt</span>
+          <span class="logo-sub">Flights</span>
+        </div>
+        <div class="tabs">
+          <button class="tab-button active" id="tab-flights" onclick="openTab('flights')">Flights</button>
+          <button class="tab-button" id="tab-hotels" onclick="openTab('hotels')">Hotels</button>
+          <button class="tab-button" id="tab-cars" onclick="openTab('cars')">Cars</button>
+          <button class="tab-button" id="tab-deals" onclick="openTab('deals')">Deals</button>
+        </div>
+      </div>
+      <div class="nav-right">
+        <button class="nav-link" onclick="showSignIn()">Sign In</button>
+        <button class="btn-primary" onclick="showSignUp()">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="signin-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Sign In</h2>
+      <form id="signin-form">
+        <label for="signin-email">Email</label>
+        <input type="email" id="signin-email" required />
+        <label for="signin-password">Password</label>
+        <input type="password" id="signin-password" required />
+        <div class="modal-buttons">
+          <button type="button" onclick="closeSignIn()">Cancel</button>
+          <button type="submit">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="signup-modal" class="modal hidden">
+    <div class="modal-content">
+      <h2>Sign Up</h2>
+      <form id="signup-form">
+        <label for="signup-name">Name</label>
+        <input type="text" id="signup-name" required />
+        <label for="signup-email">Email</label>
+        <input type="email" id="signup-email" required />
+        <label for="signup-password">Password</label>
+        <input type="password" id="signup-password" required />
+        <div class="modal-buttons">
+          <button type="button" onclick="closeSignUp()">Cancel</button>
+          <button type="submit">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <main class="main">
+    <header class="hero">
+      <div class="hero-text">
+        <h1>Find Your Next <span class="highlight">Adventure</span></h1>
+        <p>Search, compare, and book travel services to destinations worldwide. Built with cutting-edge technology for the modern traveler.</p>
+        <div class="features">
+          <div class="feature-item">
+            <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 13l4 4L19 7"/>
+            </svg>
+            <span>Secure Booking</span>
+          </div>
+          <div class="feature-item">
+            <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <span>Real-time Updates</span>
+          </div>
+          <div class="feature-item">
+            <svg xmlns="http://www.w3.org/2000/svg" class="feature-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M5 5v4h4V5H5zm0 10v4h4v-4H5zm10-10v4h4V5h-4zm0 10v4h4v-4h-4z"/>
+            </svg>
+            <span>Best Price Guarantee</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="tabs-container">
+      <div id="flights" class="tab-content active-content">
+        <div id="flight-search-form-container">
+          <div class="form-row">
+            <div class="form-group-inline">
+              <label><input type="radio" name="tripType" value="round" checked /> Round Trip</label>
+              <label><input type="radio" name="tripType" value="oneway" /> One Way</label>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fromCity">From</label>
+              <input type="text" id="fromCity" placeholder="Delhi, India" list="cities" required />
+            </div>
+            <div class="form-group">
+              <label for="toCity">To</label>
+              <input type="text" id="toCity" placeholder="London, United Kingdom" list="cities" required />
+            </div>
+            <div class="form-group">
+              <label for="departureDate">Departure</label>
+              <input type="date" id="departureDate" required />
+            </div>
+            <div class="form-group">
+              <label for="returnDate">Return</label>
+              <input type="date" id="returnDate" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="passengers">Passengers</label>
+              <select id="passengers">
+                <option>1 Passenger</option>
+                <option>2 Passengers</option>
+                <option>3 Passengers</option>
+                <option>4 Passengers</option>
+                <option>5+ Passengers</option>
+              </select>
+            </div>
+            <div class="form-group form-group-button">
+              <button type="button" id="search-btn" onclick="performSearch()">Search Flights</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="flight-results" class="results-section hidden">
+          <h3>Available Flights</h3>
+          <div id="results-container"></div>
+          <div class="results-buttons">
+            <button onclick="resetSearch()">New Search</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="hotels" class="tab-content">
+        <h2>Book Hotels</h2>
+        <p>Hotel booking form goes here…</p>
+        <button onclick="alert('Hotels functionality coming soon!')">Search Hotels</button>
+      </div>
+
+      <div id="cars" class="tab-content">
+        <h2>Rent Cars</h2>
+        <p>Car rental form goes here…</p>
+        <button onclick="alert('Car rental functionality coming soon!')">Search Cars</button>
+      </div>
+
+      <div id="deals" class="tab-content">
+        <h2>Special Deals</h2>
+        <div class="deals-grid">
+          <div class="deal-card">
+            <img src="https://via.placeholder.com/300x150" alt="Summer Sale" />
+            <h3>Summer Europe Sale</h3>
+            <p>All flights to Europe from $299. Book by July 31.</p>
+            <button onclick="alert('Deal selected!')">Grab Deal</button>
+          </div>
+          <div class="deal-card">
+            <img src="https://via.placeholder.com/300x150" alt="Asia Bonanza" />
+            <h3>Asia Bonanza</h3>
+            <p>Up to 50% off on flights to Asia. Limited seats available.</p>
+            <button onclick="alert('Deal selected!')">Grab Deal</button>
+          </div>
+          <div class="deal-card">
+            <img src="https://via.placeholder.com/300x150" alt="Americas Special" />
+            <h3>Americas Special</h3>
+            <p>Round trips to USA/Canada starting at $399. Travel before September.</p>
+            <button onclick="alert('Deal selected!')">Grab Deal</button>
+          </div>
+          <div class="deal-card">
+            <img src="https://via.placeholder.com/300x150" alt="Middle East Offer" />
+            <h3>Middle East Offer</h3>
+            <p>Book now and save 30% on flights to Dubai and Qatar. Ends August 15.</p>
+            <button onclick="alert('Deal selected!')">Grab Deal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg xmlns="http://www.w3.org/2000/svg" class="footer-logo" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 4.354a4 4 0 110 7.292m0-7.292v12m0 0a4 4 0 100 7.292m0-7.292H5m7 0h7"/>
+          </svg>
+          <span class="footer-text">SkyBooker</span>
+        </div>
+        <p>Your trusted partner for discovering amazing flight deals and creating unforgettable travel experiences around the world.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#">Search Flights</a></li>
+          <li><a href="#">Manage Booking</a></li>
+          <li><a href="#">Check-in Online</a></li>
+          <li><a href="#">Flight Status</a></li>
+          <li><a href="#">Travel Deals</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Support</h3>
+        <ul>
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Terms & Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Refund Policy</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact Info</h3>
+        <ul>
+          <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+          <li><i class="fas fa-envelope"></i> support@skybooker.com</li>
+          <li><i class="fas fa-map-marker-alt"></i> 123 Aviation Ave, Sky City</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 SkyBooker. All rights reserved. | Designed with ❤️ for travelers
+    </div>
+  </footer>
+
+  <datalist id="cities">
+    <option value="Delhi, India"></option>
+    <option value="Mumbai, India"></option>
+    <option value="Bengaluru, India"></option>
+    <option value="Chennai, India"></option>
+    <option value="Kolkata, India"></option>
+    <option value="London, United Kingdom"></option>
+    <option value="Paris, France"></option>
+    <option value="Berlin, Germany"></option>
+    <option value="Madrid, Spain"></option>
+    <option value="Rome, Italy"></option>
+    <option value="New York, USA"></option>
+    <option value="Los Angeles, USA"></option>
+    <option value="Chicago, USA"></option>
+    <option value="Houston, USA"></option>
+    <option value="Miami, USA"></option>
+  </datalist>
+</body>
+</html>
